@@ -197,7 +197,9 @@ when it fails.
 | `Then the chart "system.cpu" should show data` / `should not show data` | A last value in its legend |
 | `Then the chart "System Uptime" should show the raised alert "webship_test_raised"` / `should not show` | The alerts button at the top of its card |
 
-The dashboard draws only the charts near the view: a step about a chart far down the page jumps to it first.
+The dashboard draws only the charts near the view: a step about a chart far down the page jumps to it first. For the
+same reason `should not be shown` says only that the card is not drawn now, not that the agent lacks the chart: for
+that, use `Then the agent should not have the chart "…"`.
 
 ### Lists
 

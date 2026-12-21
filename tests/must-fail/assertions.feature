@@ -85,11 +85,10 @@ Feature: Assertions that must fail
     Given I am on the dashboard
     Then the chart "System Uptime" should be shown
 
-  Scenario: A chart that was jumped to is shown
-    Fails with: The page shows the chart "System Uptime".
+  Scenario: The first chart of the page is shown
+    Fails with: The page shows the chart "Total CPU utilization".
     Given I am on the dashboard
-    When I jump to the chart "system.uptime"
-    Then the chart "System Uptime" should not be shown
+    Then the chart "Total CPU utilization" should not be shown
 
   Scenario: A chart has no dimension that is not there
     Fails with: The chart "System Uptime" does not show the dimension "downtime".
