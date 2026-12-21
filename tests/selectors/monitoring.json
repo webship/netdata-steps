@@ -1,0 +1,17 @@
+{
+  "description": "The named selectors of the monitoring dashboard steps. A project whose dashboard draws a part differently sets the same name to its own selector in worldParameters.selectors.css; the project's names win. The steps find what a person reads (a menu item, a heading, the label of a button) and use these only to know which part of the page they are in.",
+  "css": {
+    "chart": "[data-testid=\"chart\"]",
+    "chart jump": "[data-testid=\"sectionCommand-trail\"]",
+    "time picker": "[data-testid=\"datePicker\"]",
+    "time preset": "[data-testid=\"timePeriod-value\"]",
+    "table": "[data-testid=\"netdata-table\"]",
+    "table row": "[data-testid=\"netdata-table-row\"]",
+    "table cell": "[data-testid^=\"netdata-table-cell-\"]",
+    "column resize handle": "[data-testid^=\"netdata-table-header-resize-handler-\"]",
+    "alert name": "[data-testid^=\"alertsTableSchema-alertName-\"]",
+    "alert state": "[data-testid=\"pill-text\"]",
+    "menu warnings": "[data-testid=\"tabAlerts-alert-warning-text\"], [data-testid=\"tabAlerts-alert-disabledWarning-text\"]",
+    "menu criticals": "[data-testid=\"tabAlerts-alert-error-text\"], [data-testid=\"tabAlerts-alert-critical-text\"], [data-testid=\"tabAlerts-alert-disabledError-text\"]"
+  }
+}
