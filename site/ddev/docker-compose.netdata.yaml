@@ -1,0 +1,31 @@
+# The monitoring agent as a service of the DDEV project, written by the build script into
+# .ddev/docker-compose.netdata.yaml with its release in place of @APP_IMAGE@ and the cap in place of @MEMORY_LIMIT@.
+#
+#   netdata  the agent, from its official image, with its local dashboard and API on port 19999 (the project's
+#            network only; the web container's nginx sends the project's address to it). It monitors its own
+#            container and nothing else: none of the host's /proc, /sys, /etc/os-release or Docker socket is mounted.
+#            It is never claimed (no claim token is given), so it never connects to a cloud service, and its
+#            anonymous statistics are off (DO_NOT_TRACK). Its settings and the two test alerts are read-only files of
+#            the project; its database is a volume of the project, removed with the project.
+services:
+  netdata:
+    image: @APP_IMAGE@
+    container_name: ddev-${DDEV_SITENAME}-netdata
+    hostname: webship-node
+    restart: "no"
+    environment:
+      DO_NOT_TRACK: "1"
+    expose:
+      - "19999"
+    mem_limit: @MEMORY_LIMIT@
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    volumes:
+      - ./netdata/netdata.conf:/etc/netdata/netdata.conf:ro
+      - ./netdata/health.d/webship.conf:/etc/netdata/health.d/webship.conf:ro
+      - agent-lib:/var/lib/netdata
+      - agent-cache:/var/cache/netdata
+volumes:
+  agent-lib:
+  agent-cache:
