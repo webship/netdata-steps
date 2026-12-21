@@ -162,6 +162,9 @@ npm install --save-dev webship-js @webship-js/netdata-steps
 Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
 
 The pack shares no phrase with webship-js, and loads beside the visual comparison pack (`@webship-js/diffy-steps`).
+Packs for other systems use some of the same words (`I am on the dashboard`, `I open the dashboard`, `the menu should
+offer "…"`, `I open the "…" section`, `the time range should be "…"`, `I open the alert "…"`): a project that tests
+two systems loads each pack in a profile of its own.
 
 In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the
 [`@webship.co/workspace-netdata`](https://github.com/webship/workspace-netdata) plugin builds the site and wires this
